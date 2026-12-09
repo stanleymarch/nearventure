@@ -133,11 +133,8 @@ $COMPOSE logs -f --tail=100 graphhopper
 ```
 
 Wait for GraphHopper to finish importing successfully; do not start the public
-application or end the maintenance window on an OOM/restart loop. On 2026-08-12,
-operators observed repeated Java `OutOfMemoryError` failures in `ForkJoinPool`
-with `-Xmx3500m -Xms1500m` but without `ActiveProcessorCount=1`; adding
-`-XX:ActiveProcessorCount=1` became healthy and used about 2.588 GiB. This is a
-dated operator-observed baseline, not a universal known-safe limit: revalidate
+application or end the maintenance window on an OOM/restart loop. On memory-constrained hosts, limiting the JVM's active processor count can reduce
+parallel import memory pressure. The committed limits are not universal: revalidate
 completion, health, and route smokes for every import.
 
 ## Postflight gates

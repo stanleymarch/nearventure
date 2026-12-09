@@ -243,12 +243,10 @@ ordering) → GraphHopper строит трек по точкам с высот�
 Оценка интересности = взвешенное (категория POI, рейтинг, разнообразие, набор высоты
 для тренировок). Здесь Nearventure дифференцируется.
 
-Для production зафиксировано датированное наблюдение оператора (2026-08-1x):
-GraphHopper `11.0` сообщил `car`, `bike`, `bike_touring`, `mtb`, `mtb_leisure`,
-`foot`, `foot_scenic`, и route smoke каждого профиля прошёл. Высоты SRTM; CH
-используется только для `car`, остальные профили работают с LM для гибких
-`round_trip` / `heading` / `alternative_route`. Наблюдение не отменяет health
-перед следующей операционной процедурой.
+Конфигурация GraphHopper 11.0 поддерживает профили `car`, `bike`, `bike_touring`,
+`mtb`, `mtb_leisure`, `foot`, `foot_scenic`. Высоты SRTM; CH используется только
+для `car`, остальные профили работают с LM для гибких `round_trip` / `heading` /
+`alternative_route`. После обновления графа проверяйте работу всех профилей.
 
 ---
 
@@ -267,10 +265,8 @@ TypeScript-пайплайном [poi-toolkit](https://github.com/stanleymarch/po
 3. выполняет atomic staging swap в одной транзакции с общим advisory-lock
    (`nearventure_poi_import_v1`) и пишет в audit-таблицу `poi_import_audit`.
 
-Датированное наблюдение оператора (2026-08-1x)
-зафиксировало production-аудит bundle `pfo-v0.1-v1`: 30 359 POI, tuple audit и
-категорийные counts. Это снимок конкретного импорта, а не постоянное ожидаемое
-число для будущих bundle.
+Количество объектов и распределение по категориям зависят от версии набора данных.
+После каждого импорта сверяйте их с манифестом и записью аудита.
 
 Запуск в проде — одноразовый Compose-сервис `poi-importer` (профиль `import`,
 read-only trusted-root mount): `docker compose --profile import run --rm poi-importer

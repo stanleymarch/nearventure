@@ -45,8 +45,7 @@ Nearventure стоит на плечах огромного объёма отк�
 | **[ArcGIS World Imagery](https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9)** | Спутниковый raster-слой | Условия Esri/ArcGIS |
 | **[AWS Terrain Tiles](https://registry.opendata.aws/terrain-tiles/)** | Terrain/elevation tiles для рельефа | Условия AWS Open Data и источника данных |
 
-> Доступность и условия внешних providers — ограничение беты. Перечень
-> проверок и owner gates — в [docs/beta-acceptance-checklist.md](docs/beta-acceptance-checklist.md).
+> Доступность внешних ресурсов зависит от соответствующих провайдеров.
 
 ## Сервисы Docker Compose
 

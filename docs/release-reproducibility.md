@@ -59,6 +59,6 @@ Playwright E2E, production/deploy-команды, импорт POI или `db:re
   коммитах.
 
 До появления SBOM/provenance не заявляйте, что release имеет криптографически
-проверяемое происхождение или полную supply-chain attestation. Публичная
-публикация остаётся заблокированной owner gate по ротации секретов и clean
-GitHub baseline, указанному в [чек-листе беты](beta-acceptance-checklist.md).
+проверяемое происхождение или полную supply-chain attestation. Перед публикацией
+выполните проверки из [чек-листа беты](beta-acceptance-checklist.md), включая
+проверку публикуемых материалов на отсутствие секретов и приватных данных.

@@ -142,9 +142,7 @@ atomic import, audit, replay и rollback. Сервис `poi-importer` наход
 профиле `import`, не запускается автоматически и всегда требует явного
 `--run-dir`.
 
-Историческое production-наблюдение `pfo-v0.1-v1` (30 359 POI, audit и category
-counts) зафиксировано датированным операторским наблюдением (2026-08-1x); оно не
-заменяет процедуру для следующего bundle.
+Повторяйте процедуру проверки при каждом обновлении набора данных.
 
 ### 1.7. Получить TLS-сертификат
 
@@ -176,11 +174,9 @@ curl -s https://nearventure.ru/api/telegram/health    # → liveness: {"status":
 curl -sI https://nearventure.ru/tg/                    # → 200, Mini App index.html
 ```
 
-Снимок app/API/routing health и наличие backup/GraphHopper rollback-артефактов
-зафиксированы датированным операторским наблюдением (2026-08-1x);
-оно не подтверждает восстановление и не заменяет владельцу Telegram device
-acceptance с действительным replacement token. Полный набор проверок и незакрытые
-owner gates — в [чек-листе беты](./beta-acceptance-checklist.md).
+Healthcheck подтверждает доступность сервисов, но не заменяет проверку
+восстановления из резервной копии и пользовательских сценариев в браузере и
+Telegram. Общие критерии готовности — в [чек-листе беты](./beta-acceptance-checklist.md).
 
 ---
 

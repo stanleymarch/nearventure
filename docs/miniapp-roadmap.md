@@ -19,8 +19,8 @@
 - ✅ **Бэкенд-обвязки:** POST `/api/routing/gpx`, POST `/api/routing/isochrone`,
   POST `/api/routing/plan` (plan = enrichWithPois + TSP).
 
-Реализация не закрывает приёмку в реальном Telegram-клиенте: это отдельный
-незакрытый [target-environment gate](./beta-acceptance-checklist.md#проверка-продукта).
+Проверка всех сценариев в реальном клиенте Telegram ещё не завершена.
+См. [чек-лист проверки продукта](./beta-acceptance-checklist.md#проверка-продукта).
 
 ### 🕒 Действительно отложено
 - **Квесты и геймификация** — очки, check-in и контрибьют-действия.

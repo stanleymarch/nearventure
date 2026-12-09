@@ -88,9 +88,8 @@ reserved адресами. Redirect-цепочка ограничена трем
 | `ADMIN_TELEGRAM_CHAT_ID` | — | Chat id для push аналитики (фидбэк + daily-дайджест). Как получить: напишите боту → `https://api.telegram.org/bot<TOKEN>/getUpdates` → `chat.id`. Пусто = push выключен |
 | `PUBLIC_URL` | — | Явный публичный **HTTPS origin** приложения: без credentials, path, query и hash (trailing `/` нормализуется). В production обязателен; без него приложение не стартует. Строит persisted SPA share URLs (`<PUBLIC_URL>/#/route/<id>`) и URL кнопки Mini App (`<PUBLIC_URL>/tg/`); `TELEGRAM_WEBHOOK_DOMAIN` больше не используется как fallback. |
 
-> **Ворота беты:** наличие переменной не доказывает Telegram acceptance. Владелец
-> должен предоставить действительный replacement token и проверить бота на целевом
-> устройстве; токен нельзя передавать в issue, чат, снимки экрана или Git.
+> После настройки проверьте работу бота и Mini App в реальном клиенте Telegram.
+> Не передавайте токены через публичные issue, снимки экрана или Git.
 
 ### Внешние ссылки для поддержки (опционально — пусто = скрыть)
 

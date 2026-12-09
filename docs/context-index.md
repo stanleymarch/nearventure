@@ -15,7 +15,7 @@
 | [miniapp-roadmap.md](./miniapp-roadmap.md) | Детальная дорожная карта Mini App и Telegram-поверхностей |
 | [deployment.md](./deployment.md) | Деплой на VPS: Docker, домен, TLS, вебхук, Mini App |
 | [environment.md](./environment.md) | Все переменные окружения — где, что и зачем |
-| [beta-acceptance-checklist.md](./beta-acceptance-checklist.md) | Приёмка беты по проверяемым доказательствам и внешние owner gates |
+| [beta-acceptance-checklist.md](./beta-acceptance-checklist.md) | Общие критерии готовности бета-версии |
 | [CONTRIBUTING.md](../CONTRIBUTING.md) | Как контрибьютить |
 | [ACKNOWLEDGMENTS.md](../ACKNOWLEDGMENTS.md) | Источники данных, библиотеки, шрифты, лицензии |
 | [LICENSE](../LICENSE) | AGPL-3.0 (код) + ODbL (данные) |
