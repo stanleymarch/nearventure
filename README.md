@@ -164,7 +164,7 @@ Nearventure находится на стадии бета-тестировани
 
 ## POI-пайплайн
 
-Точки интереса собираются, нормализуются и объединяются в отдельном проекте [poi-toolkit](https://github.com/stanleymarch/poi-toolkit). Nearventure импортирует подготовленные наборы данных и проверяет их целостность по манифесту. Инструкция по обновлению каталога — в [docs/data-refresh.md](docs/data-refresh.md).
+Точки интереса собираются, нормализуются, дедуплицируются и геокодируются в отдельном TypeScript-проекте [poi-toolkit](https://github.com/stanleymarch/poi-toolkit). Nearventure импортирует подготовленные наборы данных и проверяет их целостность по манифесту. Инструкция по обновлению каталога — в [docs/data-refresh.md](docs/data-refresh.md).
 
 ---
 
@@ -205,7 +205,7 @@ cp docker/.env.prod.example docker/.env.prod       # прод (домен, TLS, 
 Кратко: `DB_*` — подключение к Postgres/PostGIS; `JWT_SECRET` — подпись токенов
 админ-панели; `TELEGRAM_BOT_TOKEN` — токен от @BotFather (бот + вебхук + мини-апп);
 `GRAPHHOPPER_URL` — роутер. POI-датасет импортируется из bundle внешнего
-poi-toolkit (см. [docs/data-refresh.md](docs/data-refresh.md)) — ключей ингеста в рантайме нет.
+poi-toolkit (см. [docs/data-refresh.md](docs/data-refresh.md)) — ключи API источников данных нужны только при подготовке набора в poi-toolkit.
 
 ---
 

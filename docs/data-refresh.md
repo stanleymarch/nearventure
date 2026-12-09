@@ -12,14 +12,9 @@ routing-граф и каталог POI. Этот документ описыва
 |:--|:--|:--|:--|:--|
 | **Basemap-тайлы** | Озёра, дороги, леса **на карте** | Protomaps planet snapshot (`BUILD_DATE`) | вручную | `scripts/download-pmtiles.sh` |
 | **Routing-граф** | Учёт дорог **в маршрутах** | Geofabrik PBF + GraphHopper graph-cache | вручную (реимпорт) | `scripts/download-osm.sh` + удаление `graph-cache/` |
-| **POI-каталог** | Точки интереса в каталоге и на карте | bundle внешнего poi-toolkit (`SQL + manifest.json`) | вручную | одноразовый сервис `poi-importer` (C6) |
+| **POI-каталог** | Точки интереса в каталоге и на карте | bundle внешнего poi-toolkit (`SQL + manifest.json`) | вручную | одноразовый сервис `poi-importer` |
 
-**Ключевое:** этот файл — **канонический consumer runbook Nearventure** для
-приёма и импорта POI bundle. POI-каталог обновляется **только** через
-manifest-валидируемый импортёр (`apps/backend/src/importer/`) — никаких прямых
-SQL-прогонов и Python-скриптов в Nearventure. Встроенный `poi-collector/`
-(Python) и инкрементальный `osm-sync` удалены (см. C7); канонический пайплайн
-сбора — внешний [poi-toolkit](https://github.com/stanleymarch/poi-toolkit).
+**Обновление каталога POI.** Сбор, нормализация, дедупликация, геокодирование и экспорт выполняются в отдельном TypeScript-проекте [poi-toolkit](https://github.com/stanleymarch/poi-toolkit). Nearventure принимает подготовленный набор (SQL с данными и манифест) через собственный импортёр (`apps/backend/src/importer/`). Не выполняйте SQL из набора напрямую: импортёр проверяет целостность и выполняет обновление атомарно.
 
 Граница ответственности producer и точный состав выпуска описаны в
 [Nearventure v1 bundle handoff (poi-toolkit)](https://github.com/stanleymarch/poi-toolkit/blob/main/docs/nearventure-handoff.md).
@@ -59,7 +54,7 @@ read path. EGRKN/MKRF, Wikimedia Commons и локальные `/media/...` из
 | SRTM-высоты | **NASA SRTM** — GraphHopper скачивает тайлы автоматически при первом импорте (`graph.elevation.provider: srtm` в `docker/graphhopper/config.yml`) | ничего не нужно | `docker/data/srtm-cache/` |
 | Векторные тайлы `pfo.pmtiles` | [Protomaps planet builds](https://maps.protomaps.com/builds/) — стабильная сборка с фиксированной датой | `bash scripts/download-pmtiles.sh pfo` (переменная `BUILD_DATE`, дефолт в скрипте) | `docker/data/tiles/` |
 | POI-датасет (bundle) | **poi-toolkit** (GitHub Releases, `releases/<tag>`) — отдельный TS-инструмент сбора/дедупликации/экспорта; Nearventure только импортирует | см. «Приём v1 bundle» ниже | `/srv/nearventure/imports` (прод) |
-| Веса Photon (геокодинг коллектора) | [photon.komoot.io/data/](https://photon.komoot.io/data/russia-latest.tar) — массовое бесплатное геокодирование при сборе poi-toolkit | описано в `poi-toolkit/docker/photon/README.md` | `poi-toolkit/docker/data/photon/` |
+| Индекс Photon (геокодирование в poi-toolkit) | [photon.komoot.io/data/](https://photon.komoot.io/data/russia-latest.tar) — массовое бесплатное геокодирование при сборе poi-toolkit | описано в `poi-toolkit/docker/photon/README.md` | `poi-toolkit/docker/data/photon/` |
 
 > Геокодирование в боте Nearventure сейчас не используется: `route.handler.ts`
 > распознаёт только известные слова («киров» → центр Кирова). Реальный геокодинг
@@ -123,8 +118,7 @@ VITE_PMTILES_VERSION=20260710   # = BUILD_DATE из последней пере�
 #   (автоматизации не требуется)
 ```
 
-> Инкрементального `osm-sync` больше нет: POI-каталог меняется только явным
-> импортом готового bundle.
+> Каталог POI обновляется отдельным явным импортом готового набора из poi-toolkit.
 
 ### Сериализация писателей `poi_product` (advisory lock)
 
@@ -209,7 +203,7 @@ $COMPOSE --profile import run --rm poi-importer --run-dir releases/v0.1.0
 Локальная разработка (из `apps/backend`, без сборки):
 
 ```bash
-npm run import:poi -- --trusted-root /abs/path/to/imports --run-dir releases/v0.1.0
+npm run import:poi --workspace=apps/backend -- --trusted-root /abs/path/to/imports --run-dir releases/v0.1.0
 ```
 
 Правила безопасности и порядка:

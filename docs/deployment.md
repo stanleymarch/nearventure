@@ -130,10 +130,7 @@ docker exec nearventure-db sh -c "gunzip -c /tmp/nearventure.sql.gz | psql -U ne
 
 ### 1.6. Импорт POI-каталога из bundle
 
-POI-каталог импортируется только manifest-валидируемым сервисом `poi-importer`
-из bundle внешнего [poi-toolkit](https://github.com/stanleymarch/poi-toolkit);
-прямой SQL и legacy Python-пути запрещены. Полный и **канонический consumer
-runbook** — [data-refresh.md: «Приём v1 bundle от poi-toolkit»](./data-refresh.md#приём-v1-bundle-от-poi-toolkit).
+Каталог POI обновляется через сервис `poi-importer`, который проверяет манифест и импортирует набор данных из отдельного TypeScript-проекта [poi-toolkit](https://github.com/stanleymarch/poi-toolkit). Не выполняйте SQL из набора напрямую. Полная инструкция — [data-refresh.md: «Приём v1 bundle от poi-toolkit»](./data-refresh.md#приём-v1-bundle-от-poi-toolkit).
 
 До этого шага завершите основной deploy (включая `$COMPOSE build app`), затем
 следуйте runbook без копирования шагов сюда: он задаёт required handoff

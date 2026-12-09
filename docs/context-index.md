@@ -26,7 +26,7 @@
 |:--|:--|
 | [data-refresh.md](./data-refresh.md) | Обновление геоданных и импорт POI (manifest-импортёр, trusted root) |
 | [poi-toolkit](https://github.com/stanleymarch/poi-toolkit) | Канонический пайплайн сбора/дедупликации/экспорта POI (внешний репозиторий) |
-| [apps/backend/src/importer/](../apps/backend/src/importer/) | Manifest-валидируемый импортёр Nearventure (C6, atomic staging swap) |
+| [apps/backend/src/importer/](../apps/backend/src/importer/) | Manifest-валидируемый импортёр Nearventure (атомарный импорт) |
 
 ## Инфраструктура
 

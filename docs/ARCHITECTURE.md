@@ -93,7 +93,7 @@ Telegram-бот зовёт сервисы напрямую in-process). Доба
 
 | Слой | Выбор | Обоснование |
 |------|-------|-------------|
-| Бэкенд | **NestJS** | Модули, DI, cron (ингест), TypeORM. Гораздо лучше Next.js API-роутов для этого домена. |
+| Бэкенд | **NestJS** | Модули, DI, TypeORM, API и импорт готовых наборов POI. |
 | Фронтенд | **Vue 3 + Vite + Tailwind + shadcn-vue** | Интерактивная карта-SPA — его профиль. SSR ни к чему при WebGL-карте. |
 | Карта | **MapLibre GL JS** + maplibre-contour + PMTiles (Protomaps) | WebGL-векторные тайлы: одна файла на весь ПФО, никаких тайл-серверов. |
 | Тайлы | Локальный **PMTiles** (`pfo.pmtiles`) + внешние assets | Базовая подложка отдаётся nginx; glyph/sprite Protomaps и часть raster/terrain-слоёв — внешние зависимости беты. |
@@ -135,7 +135,6 @@ id, source (osm|wikivoyage|wikidata|egrkn), externalId, category, tags(jsonb),
 geom geography(Point, 4326),
 name_ru, name_en, name (fallback),
 desc_ru, desc_en,
-embedding vector(1536),          -- pgvector, генерируется при ингесте
 imageUrl, featured bool, popularityScore float,
 updatedAt
 ```
@@ -161,7 +160,7 @@ id, clientId, geojson, distance, duration, elevationGain, poiIds(jsonb), created
 - POI в радиусе: `ST_DWithin(geom, $point, $radius)`
 - POI в bbox, POI вдоль коридора маршрута, достижимость по изохроне — всё PostGIS.
 
-### Семантический поиск (pgvector)
+### Семантический поиск (pgvector, запланировано)
 - Текст запроса → эмбеддинг → `ORDER BY embedding <=> $1 LIMIT k`.
 - ~20 строк SQL, а не RAG-фреймворк (у нас короткие структурированные строки POI, а не 1000 PDF).
 
@@ -250,13 +249,9 @@ ordering) → GraphHopper строит трек по точкам с высот�
 
 ---
 
-## 7. Пайплайн ингеста POI
+## 7. Подготовка и импорт POI
 
-Сбор, дедупликация и экспорт POI-датасета выполняются **внешним**
-TypeScript-пайплайном [poi-toolkit](https://github.com/stanleymarch/poi-toolkit)
-(commit `9ca756b` и новее выпускают v1-манифест). Nearventure **не собирает** POI
-сам: бэкенд содержит только **manifest-валидируемый импортёр**
-(`apps/backend/src/importer/`, C6), который:
+Сбор, нормализация, дедупликация, геокодирование и экспорт POI выполняются в отдельном TypeScript-проекте [poi-toolkit](https://github.com/stanleymarch/poi-toolkit). Nearventure не собирает исходные данные: его бэкенд содержит импортёр готовых наборов (`apps/backend/src/importer/`), который:
 
 1. проверяет bundle против строгой zod-схемы v1-манифеста (SHA-256 артефактов,
    provenance, счётчики категорий);
@@ -268,8 +263,9 @@ TypeScript-пайплайном [poi-toolkit](https://github.com/stanleymarch/po
 Количество объектов и распределение по категориям зависят от версии набора данных.
 После каждого импорта сверяйте их с манифестом и записью аудита.
 
-Запуск в проде — одноразовый Compose-сервис `poi-importer` (профиль `import`,
-read-only trusted-root mount): `docker compose --profile import run --rm poi-importer
+Запуск в развёрнутом сервисе — одноразовый Compose-сервис `poi-importer` (профиль `import`); локально — `npm run import:poi --workspace=apps/backend -- --trusted-root <abs> --run-dir releases/<tag>`. Полная процедура описана в [data-refresh.md](./data-refresh.md).
+
+Совместно с импортёром `poi_product` обновляет только пересчёт популярности (`AnalyticsService`); оба используют общий транзакционный advisory lock.
 
 ---
 

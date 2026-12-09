@@ -125,12 +125,9 @@ npx playwright show-report              # HTML-отчёт
 - Пайплайн сбора/дедупликации — внешний репозиторий
   [poi-toolkit](https://github.com/stanleymarch/poi-toolkit) (TypeScript).
   Nearventure-сторона — только импортёр: `apps/backend/src/importer/`
-  (`npm run import:poi`). Если нашли баг в матчинге/дедупликации — идите в
+  (`npm run import:poi --workspace=apps/backend`). Если нашли баг в матчинге/дедупликации — идите в
   poi-toolkit; баг в импорте/валидации manifest — в `src/importer/`.
-- Не публикуйте POI через SQL или старые collector/sync-скрипты. Для production
-  обязательны trusted root, backup и dry-run — см. [docs/data-refresh.md](docs/data-refresh.md).
-  Зафиксированный beta audit `pfo-v0.1-v1` (30 359 POI) не освобождает новый
-  import от этой процедуры.
+- Обновляйте каталог только через импортёр Nearventure, а не прямым выполнением SQL. Для развёрнутого сервиса обязательны доверенный каталог импорта, резервная копия и dry-run — см. [docs/data-refresh.md](docs/data-refresh.md).
 
 ## Лицензия контрибьюций
 
